@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>Rose</title>
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Rose">
+<meta property="og:image" content="https://marwan3mad2000-boop.github.io/bouquet/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marwan3mad2000-boop.github.io/bouquet/og.jpg">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+  }
+  body {
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    border: 0;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="bouquet"
+           src="bouquet_3d.mp4"
+           poster="poster.jpg"
+           autoplay muted loop playsinline webkit-playsinline
+           preload="auto" disablepictureinpicture tabindex="-1"
+           aria-hidden="true"></video>
+  </div>
+  <script>
+    (function () {
+      var v = document.getElementById('bouquet');
+      function play() {
+        var p = v.play();
+        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+      }
+      play();
+      v.addEventListener('loadedmetadata', play);
+      v.addEventListener('canplay', play);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) { play(); }
+      });
+      ['touchstart', 'pointerdown', 'click'].forEach(function (evt) {
+        document.addEventListener(evt, play, { passive: true });
+      });
+    })();
+  </script>
+</body>
+</html>
